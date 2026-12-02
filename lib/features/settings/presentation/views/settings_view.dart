@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'dart:async';
 
@@ -497,6 +498,33 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
                 ],
               ),
+              // العدّاد التنازلي في شريط الإشعارات بيعتمد على chronometer
+              // أندرويد، ومش موجود على iOS
+              if (defaultTargetPlatform == TargetPlatform.android) ...[
+                SizedBox(height: 8.h),
+                Divider(color: AppColors.divider, height: 1),
+                SwitchListTile(
+                  value: PrayerNotifications.countdownEnabled,
+                  onChanged: (enabled) async {
+                    await PrayerNotifications.setCountdownEnabled(enabled);
+                    if (!mounted) return;
+                    setState(() {});
+                  },
+                  activeThumbColor: AppColors.primaryColor,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    S.of(context).prayerCountdown,
+                    style: TextStyle(color: AppColors.text, fontSize: 15.sp),
+                  ),
+                  subtitle: Text(
+                    S.of(context).prayerCountdownHint,
+                    style: TextStyle(
+                      color: AppColors.textFaint,
+                      fontSize: 13.sp,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           SettingsSection(
