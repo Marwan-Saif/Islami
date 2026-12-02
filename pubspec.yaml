@@ -94,12 +94,17 @@ flutter_launcher_icons:
 
 # run `dart run flutter_native_splash:create` after changing this section
 # (the images come from tool/render_brand_test.dart)
+# After running it, set NormalTheme's android:windowBackground back to
+# @drawable/launch_background in android/app/src/main/res/values*/styles.xml
+# (the generator resets it to a plain color, which shows a fade at handoff)
 flutter_native_splash:
   color: "#F7F1E6"
   color_dark: "#0D1720"
   image: assets/splash/splash_logo.png
+  image_dark: assets/splash/splash_logo_dark.png
   android_12:
     color: "#F7F1E6"
     color_dark: "#0D1720"
     image: assets/splash/splash_icon_android12.png
+    image_dark: assets/splash/splash_icon_android12_dark.png
   web: false

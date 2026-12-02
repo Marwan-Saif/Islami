@@ -3,6 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:islami/core/utils/app_colors.dart';
 
+/// حجم اللوجو في الـ splash (dp). صورة الـ native splash بتترسم بنفس الحجم
+/// في نص الشاشة (tool/render_brand_test.dart)، فأول frame في splash التطبيق
+/// بتطابقها بالظبط والانتقال بينهم مش بيبان
+const double kSplashLogoSize = 175;
+
 /// لوجو أثر: فانوس بشباك على شكل محراب وجواه هلال منوّر.
 /// مرسوم بالكود بالكامل (مفيش صور)، فبيبان حاد في أي مقاس وبيتلون مع الثيم.
 /// نفس الرسمة بتتصدّر لأيقونة التطبيق وصورة الـ splash (test/tool/render_brand_test.dart)
