@@ -49,8 +49,12 @@ void main() async {
     NotificationHelper.init(),
   ]);
   runApp(const MainApp());
-  _scheduleNotifications();
-  BackgroundTasks.start();
+  // الجدولة (حساب مواقيت أسبوع ومئات النداءات للنظام) كانت بتشتغل مع أول
+  // frame فبتوقف أنيميشن الـ splash. مش مستعجلة، فبتستنى الـ splash تخلص
+  Future.delayed(const Duration(milliseconds: 2500), () {
+    _scheduleNotifications();
+    BackgroundTasks.start();
+  });
 }
 
 Future<void> _openHiveBoxes() async {

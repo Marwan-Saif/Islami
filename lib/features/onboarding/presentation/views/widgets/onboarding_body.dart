@@ -157,21 +157,26 @@ class _OnboardingVisual extends StatelessWidget {
       builder: (context, constraints) {
         final side = constraints.biggest.shortestSide.clamp(120.0, 260.0);
         if (logo) {
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AtharLogo(size: side * 0.75),
-              BrandName(fontSize: side * 0.2),
-              // اسم المطوّر تحت اسم التطبيق في أول صفحة
-              Text(
-                S.of(context).developedBy,
-                style: TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+          // على الشاشات الصغيرة بخط كبير الاسم وسطر المطوّر مكانوش بيكفّوا،
+          // فالمجموعة كلها بتصغر بدل ما تعمل overflow
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AtharLogo(size: side * 0.75),
+                BrandName(fontSize: side * 0.2),
+                // اسم المطوّر تحت اسم التطبيق في أول صفحة
+                Text(
+                  S.of(context).developedBy,
+                  style: TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         }
         return SizedBox.square(

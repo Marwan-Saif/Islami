@@ -98,19 +98,29 @@ void main() {
       _logo(660),
     );
 
-    // صورة الـ splash الأصلية وأندرويد 12
-    await _render(
-      tester,
-      'assets/splash/splash_logo.png',
-      const Size(480, 480),
-      _logo(440),
-    );
-    await _render(
-      tester,
-      'assets/splash/splash_icon_android12.png',
-      const Size(1152, 1152),
-      _logo(700),
-    );
+    // صور الـ native splash: الفانوس لوحده على شفاف بحجم kSplashLogoSize في
+    // نص الشاشة، وبلون الوضع (فاتح أو داكن) عشان يطابق أول frame في splash
+    // التطبيق. flutter_native_splash بيعتبر الصورة 4x (xxxhdpi)
+    const logoPixels = kSplashLogoSize * 4;
+    for (final brightness in Brightness.values) {
+      AppColors.brightness = brightness;
+      final suffix = brightness == Brightness.dark ? '_dark' : '';
+      // أندرويد قبل 12 و iOS: الصورة بتتحط في النص بحجمها
+      await _render(
+        tester,
+        'assets/splash/splash_logo$suffix.png',
+        const Size.square(logoPixels),
+        _logo(logoPixels),
+      );
+      // أندرويد 12+: مساحة الأيقونة 288dp والرسمة في نصها
+      await _render(
+        tester,
+        'assets/splash/splash_icon_android12$suffix.png',
+        const Size(1152, 1152),
+        _logo(logoPixels),
+      );
+    }
+    AppColors.brightness = Brightness.dark;
 
     // أيقونة الإشعار: أبيض بس على شفاف (أندرويد بيلونها)
     const densities = {
