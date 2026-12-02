@@ -114,32 +114,64 @@ class _NotificationCardState extends State<NotificationCard> {
                             ),
                           ),
                           SizedBox(width: 8.w),
-                          GestureDetector(
-                            onTap: () {
-                              showTimePicker(
-                                context: context,
-                                initialTime: AzkarNotifications.parseTimeOfDay(
-                                  context
-                                      .read<AzkarCubit>()
-                                      .azkarLocalDataList[widget.index]
-                                      .zekrtime,
+                          // كانت أيقونة لوحدها بلون التطبيق فوق الكارت الدهبي
+                          // فمكنتش باينة. دلوقتي زرار واضح بخلفية غامقة
+                          Material(
+                            color: AppColors.backgroundColor,
+                            shape: const StadiumBorder(),
+                            child: InkWell(
+                              customBorder: const StadiumBorder(),
+                              onTap: () {
+                                showTimePicker(
+                                  context: context,
+                                  initialTime:
+                                      AzkarNotifications.parseTimeOfDay(
+                                        context
+                                            .read<AzkarCubit>()
+                                            .azkarLocalDataList[widget.index]
+                                            .zekrtime,
+                                      ),
+                                ).then((value) {
+                                  // value بيرجع null لو المستخدم داس إلغاء
+                                  if (value == null || !context.mounted) return;
+                                  log(value.toString());
+                                  timeOfDay = value;
+                                  timePicked =
+                                      "${value.hour.toString().padLeft(2, '0')}:${value.minute.toString().padLeft(2, '0')}";
+                                  log(timePicked);
+                                  context.read<AzkarCubit>().updatelocalData(
+                                    index: widget.index,
+                                    time: timePicked.toString(),
+                                  );
+                                  setState(() {});
+                                });
+                              },
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 14.w,
+                                  vertical: 8.h,
                                 ),
-                              ).then((value) {
-                                // value بيرجع null لو المستخدم داس إلغاء
-                                if (value == null || !context.mounted) return;
-                                log(value.toString());
-                                timeOfDay = value;
-                                timePicked =
-                                    "${value.hour.toString().padLeft(2, '0')}:${value.minute.toString().padLeft(2, '0')}";
-                                log(timePicked);
-                                context.read<AzkarCubit>().updatelocalData(
-                                  index: widget.index,
-                                  time: timePicked.toString(),
-                                );
-                                setState(() {});
-                              });
-                            },
-                            child: const Icon(Icons.history_toggle_off_sharp),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.schedule_rounded,
+                                      color: AppColors.primaryColor,
+                                      size: 22.r,
+                                    ),
+                                    SizedBox(width: 6.w),
+                                    Text(
+                                      S.of(context).changeTime,
+                                      style: TextStyle(
+                                        color: AppColors.primaryColor,
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),

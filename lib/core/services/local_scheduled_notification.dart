@@ -53,6 +53,17 @@ class NotificationHelper {
         importance: Importance.high,
         sound: RawResourceAndroidNotificationSound('notification'),
       );
+  // عدّاد الصلاة القادمة: من غير صوت ولا اهتزاز، بس أيقونته بتفضل في شريط الحالة
+  static const AndroidNotificationChannel _countdownChannel =
+      AndroidNotificationChannel(
+        'prayer_countdown_channel',
+        'عدّاد الصلاة القادمة',
+        description: 'عدّ تنازلي ثابت في شريط الإشعارات لحد الصلاة القادمة',
+        importance: Importance.low,
+        playSound: false,
+        enableVibration: false,
+        showBadge: false,
+      );
   static const AndroidNotificationChannel _azkarChannel =
       AndroidNotificationChannel(
         'azkar_channel',
@@ -96,6 +107,7 @@ class NotificationHelper {
         await android.createNotificationChannel(channel);
       }
       await android.createNotificationChannel(_reminderChannel);
+      await android.createNotificationChannel(_countdownChannel);
       await android.createNotificationChannel(_azkarChannel);
     }
   }
@@ -227,12 +239,14 @@ class NotificationHelper {
     );
   }
 
-  /// تذكير قبل الصلاة بعدد دقائق (بصوت تنبيه قصير)
+  /// تذكير قبل الصلاة بعدد دقائق (بصوت تنبيه قصير). على أندرويد فيه عدّ
+  /// تنازلي شغال لحد الأذان، وبيختفي لوحده وقت الصلاة
   static Future<void> schedulePrayerReminder({
     required int id,
     required String title,
     required String body,
     required DateTime time,
+    required DateTime prayerTime,
   }) {
     return _scheduleOnce(
       id: id,
@@ -247,6 +261,11 @@ class NotificationHelper {
           importance: Importance.high,
           priority: Priority.high,
           sound: _reminderChannel.sound,
+          when: prayerTime.millisecondsSinceEpoch,
+          showWhen: true,
+          usesChronometer: true,
+          chronometerCountDown: true,
+          timeoutAfter: prayerTime.difference(time).inMilliseconds,
         ),
         iOS: const DarwinNotificationDetails(
           presentSound: true,
@@ -254,6 +273,53 @@ class NotificationHelper {
         ),
       ),
     );
+  }
+
+  /// عدّاد ثابت للصلاة القادمة (أندرويد بس). بيظهر من [showAt] (وقت الصلاة
+  /// اللي قبلها، أو دلوقتي على طول لو الوقت ده عدّى) وبيعدّ تنازلي لحد
+  /// [prayerTime]، وبيختفي لوحده ساعتها فيظهر عدّاد الصلاة اللي بعدها مكانه
+  static Future<void> schedulePrayerCountdown({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime showAt,
+    required DateTime prayerTime,
+  }) async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final now = DateTime.now();
+    if (!prayerTime.isAfter(now)) return;
+    final start = showAt.isAfter(now) ? showAt : now;
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _countdownChannel.id,
+        _countdownChannel.name,
+        channelDescription: _countdownChannel.description,
+        importance: Importance.low,
+        priority: Priority.low,
+        playSound: false,
+        enableVibration: false,
+        ongoing: true,
+        autoCancel: false,
+        onlyAlertOnce: true,
+        when: prayerTime.millisecondsSinceEpoch,
+        showWhen: true,
+        usesChronometer: true,
+        chronometerCountDown: true,
+        timeoutAfter: prayerTime.difference(start).inMilliseconds,
+        category: AndroidNotificationCategory.status,
+      ),
+    );
+    if (start == now) {
+      await _notification.show(id, title, body, details);
+    } else {
+      await _scheduleOnce(
+        id: id,
+        title: title,
+        body: body,
+        time: start,
+        details: details,
+      );
+    }
   }
 
   static Future<void> _scheduleOnce({

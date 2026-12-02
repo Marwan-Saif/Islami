@@ -211,5 +211,11 @@
   "contactUs": "Contact us",
   "recalculateTimesHint": "Use this if the prayer times look wrong",
   "recalculateTimes": "Reset times to my location",
-  "locatingYou": "Finding your location…"
+  "locatingYou": "Finding your location…",
+  "changeTime": "Change",
+  "continueListening": "Continue listening",
+  "stoppedAt": "Stopped at {time}",
+  "dismiss": "Dismiss",
+  "prayerCountdown": "Next prayer countdown",
+  "prayerCountdownHint": "Shows a live countdown to the adhan in the notification bar"
 }

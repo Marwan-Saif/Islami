@@ -252,6 +252,18 @@ class PrayerNotifications {
   // (الإشعارات بالأرقام القديمة 100 و 200 بتتمسح مع cancelAll عند فتح الأبلكيشن)
   static int _idFor(int day, int prayer) => 1000 + day * 10 + prayer;
   static int _reminderIdFor(int day, int prayer) => 2000 + day * 10 + prayer;
+  static int _countdownIdFor(int day, int prayer) => 3000 + day * 10 + prayer;
+
+  static const String _countdownKey = 'prayer_countdown_enabled';
+
+  /// عدّاد ثابت للصلاة القادمة في شريط الإشعارات (أندرويد بس، مقفول افتراضياً)
+  static bool get countdownEnabled =>
+      Prefs.getData(key: _countdownKey) ?? false;
+
+  static Future<void> setCountdownEnabled(bool enabled) async {
+    await Prefs.saveData(key: _countdownKey, value: enabled);
+    unawaited(scheduleUpcoming());
+  }
 
   /// المفتاح الرئيسي (زرار الكتم في كارت المواقيت)
   static bool get isEnabled => Prefs.getData(key: _enabledKey) ?? true;
@@ -329,21 +341,40 @@ class PrayerNotifications {
         for (int prayer = 0; prayer < 5; prayer++) ...[
           NotificationHelper.cancelNotifications(_idFor(day, prayer)),
           NotificationHelper.cancelNotifications(_reminderIdFor(day, prayer)),
+          NotificationHelper.cancelNotifications(_countdownIdFor(day, prayer)),
         ],
     ]);
 
     final reminder = reminderMinutes;
+    final countdown = countdownEnabled;
     // التذكير مستقل عن الأذان: لو المستخدم كتم الأذان أو قفله لصلاة معينة
     // التذكير بيفضل شغال (قبل كده كان بيقف معاه من غير ما يبان ليه)
-    if (!isEnabled && reminder == 0) return;
+    if (!isEnabled && reminder == 0 && !countdown) return;
 
     final arabic = AppSettings.instance.isArabic;
     final now = DateTime.now();
     final days = await PrayerTimesService.forDays(now, days: _daysAhead);
+    // وقت الصلاة اللي قبل الحالية: عدّاد كل صلاة بيظهر من بعد أذان اللي قبلها.
+    // أول صلاة في الجدولة مفيش قبلها، فعدّادها بيظهر على طول
+    DateTime? previous;
     for (int day = 0; day < days.length; day++) {
       for (int i = 0; i < DayPrayerTimes.prayerIndexes.length; i++) {
         final time = days[day].instant(DayPrayerTimes.prayerIndexes[i]);
         final name = prayerDisplayName(i);
+        if (countdown) {
+          final clock = formatClock(
+            days[day].wallTime(DayPrayerTimes.prayerIndexes[i]),
+            arabic: arabic,
+          );
+          await NotificationHelper.schedulePrayerCountdown(
+            id: _countdownIdFor(day, i),
+            title: arabic ? 'الصلاة القادمة: $name' : 'Next prayer: $name',
+            body: arabic ? 'صلاة $name الساعة $clock' : '$name at $clock',
+            showAt: previous ?? now,
+            prayerTime: time,
+          );
+        }
+        previous = time;
         if (isEnabled && isPrayerEnabled(i)) {
           await NotificationHelper.scheduleAdhan(
             id: _idFor(day, i),
@@ -362,10 +393,21 @@ class PrayerNotifications {
                 ? 'تبقّى ${_arabicMinutes(reminder)} على صلاة $name'
                 : '$reminder minutes left until $name prayer',
             time: time.subtract(Duration(minutes: reminder)),
+            prayerTime: time,
           );
         }
       }
     }
+  }
+
+  /// الساعة بنظام 12 ساعة بأرقام إنجليزي (3:05 م / 3:05 PM). مكتوبة يدوي
+  /// عشان بتشتغل كمان في مهمة الخلفية، وهناك بيانات DateFormat للعربي مش متحمّلة
+  static String formatClock(DateTime time, {required bool arabic}) {
+    final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+    final minute = time.minute.toString().padLeft(2, '0');
+    final pm = time.hour >= 12;
+    final suffix = arabic ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM');
+    return '$hour:$minute $suffix';
   }
 
   // 5 و 10 "دقائق"، 15 و 30 "دقيقة"

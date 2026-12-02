@@ -72,25 +72,27 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m23(url) =>
       "أثر: القرآن الكريم ومواقيت الصلاة والأذكار والأحاديث\n${url}";
 
-  static String m24(count) => "أيام متتالية: ${count}";
+  static String m24(time) => "توقفت عند ${time}";
 
-  static String m25(count) => " • ${count} أيام متتالية";
+  static String m25(count) => "أيام متتالية: ${count}";
 
-  static String m26(count) => "${count} سورة";
+  static String m26(count) => " • ${count} أيام متتالية";
 
-  static String m27(name) => "السور بصوت ${name}";
+  static String m27(count) => "${count} سورة";
 
-  static String m28(city) => "المواقيت حسب ${city} - اضغط لاستخدام موقعك";
+  static String m28(name) => "السور بصوت ${name}";
 
-  static String m29(today, goal) => "اليوم ${today} من ${goal} صفحات";
+  static String m29(city) => "المواقيت حسب ${city} - اضغط لاستخدام موقعك";
 
-  static String m30(today, goal) => "ورد اليوم ${today}/${goal} صفحات";
+  static String m30(today, goal) => "اليوم ${today} من ${goal} صفحات";
 
-  static String m31(count) => "الإجمالي: ${count}";
+  static String m31(today, goal) => "ورد اليوم ${today}/${goal} صفحات";
 
-  static String m32(count) => "من ${count}";
+  static String m32(count) => "الإجمالي: ${count}";
 
-  static String m33(count) =>
+  static String m33(count) => "من ${count}";
+
+  static String m34(count) =>
       "${Intl.plural(count, one: 'مرة واحدة', two: 'مرتين', few: '${count} مرات', other: '${count} مرة')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -154,6 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "calculationMethod": MessageLookupByLibrary.simpleMessage("طريقة الحساب"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "changeReciter": MessageLookupByLibrary.simpleMessage("تغيير القارئ"),
+    "changeTime": MessageLookupByLibrary.simpleMessage("تغيير"),
     "chooseRecitation": MessageLookupByLibrary.simpleMessage("اختيار التلاوة"),
     "chooseReciter": MessageLookupByLibrary.simpleMessage("اختيار القارئ"),
     "chooseReciterSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -167,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
     "completedKhatmas": m4,
     "contactUs": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
+    "continueListening": MessageLookupByLibrary.simpleMessage("أكمل الاستماع"),
     "continueReading": MessageLookupByLibrary.simpleMessage("أكمل"),
     "copy": MessageLookupByLibrary.simpleMessage("نسخ"),
     "copyAyah": MessageLookupByLibrary.simpleMessage("نسخ الآية"),
@@ -180,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "developedBy": MessageLookupByLibrary.simpleMessage("تطوير مروان سيف"),
     "dhuhr": MessageLookupByLibrary.simpleMessage("الظهر"),
     "disableAdhan": MessageLookupByLibrary.simpleMessage("إيقاف الأذان"),
+    "dismiss": MessageLookupByLibrary.simpleMessage("إخفاء"),
     "editGoal": MessageLookupByLibrary.simpleMessage("تعديل الهدف"),
     "emailCopied": MessageLookupByLibrary.simpleMessage(
       "تم نسخ عنوان البريد الإلكتروني",
@@ -316,6 +321,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prayerCalculationMethod": MessageLookupByLibrary.simpleMessage(
       "طريقة حساب المواقيت",
     ),
+    "prayerCountdown": MessageLookupByLibrary.simpleMessage(
+      "عدّاد الصلاة القادمة",
+    ),
+    "prayerCountdownHint": MessageLookupByLibrary.simpleMessage(
+      "يظهر في شريط الإشعارات بعدّ تنازلي حتى الأذان",
+    ),
     "prayerName": m17,
     "prayerTimes": MessageLookupByLibrary.simpleMessage("مواقيت الصلاة"),
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
@@ -386,13 +397,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "startNewKhatma": MessageLookupByLibrary.simpleMessage("بدء ختمة جديدة"),
     "startOver": MessageLookupByLibrary.simpleMessage("ابدأ من جديد"),
+    "stoppedAt": m24,
     "storeOpenFailed": MessageLookupByLibrary.simpleMessage("تعذر فتح المتجر"),
-    "streakDays": m24,
-    "streakSuffix": m25,
+    "streakDays": m25,
+    "streakSuffix": m26,
     "sunrise": MessageLookupByLibrary.simpleMessage("الشروق"),
-    "surahCount": m26,
+    "surahCount": m27,
     "surahPrefix": MessageLookupByLibrary.simpleMessage("سورة"),
-    "surahsByReciter": m27,
+    "surahsByReciter": m28,
     "tafsirMuyassar": MessageLookupByLibrary.simpleMessage("التفسير الميسر"),
     "tafsirUnavailable": MessageLookupByLibrary.simpleMessage(
       "التفسير غير متاح لهذه الآية",
@@ -401,17 +413,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "themeDark": MessageLookupByLibrary.simpleMessage("داكن"),
     "themeLight": MessageLookupByLibrary.simpleMessage("فاتح"),
     "themeSystem": MessageLookupByLibrary.simpleMessage("حسب الموبايل"),
-    "timesForCity": m28,
+    "timesForCity": m29,
     "timesForMyLocation": MessageLookupByLibrary.simpleMessage(
       "المواقيت حسب موقعك - اضغط للتحديث",
     ),
     "timesUpdatedForLocation": MessageLookupByLibrary.simpleMessage(
       "تم تحديث المواقيت حسب موقعك",
     ),
-    "todayPagesOf": m29,
-    "todayWird": m30,
+    "todayPagesOf": m30,
+    "todayWird": m31,
     "tomorrow": MessageLookupByLibrary.simpleMessage("غدًا"),
-    "total": m31,
+    "total": m32,
     "totalLabel": MessageLookupByLibrary.simpleMessage("الإجمالي:"),
     "turnOnGpsForQibla": MessageLookupByLibrary.simpleMessage(
       "شغّل خدمة الموقع (GPS) لتحديد اتجاه القبلة",
@@ -420,7 +432,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "استخدام موقعي الحالي (GPS)",
     ),
     "zekrDone": MessageLookupByLibrary.simpleMessage("تم، اضغط للإعادة"),
-    "zekrOutOf": m32,
-    "zekrRepeat": m33,
+    "zekrOutOf": m33,
+    "zekrRepeat": m34,
   };
 }

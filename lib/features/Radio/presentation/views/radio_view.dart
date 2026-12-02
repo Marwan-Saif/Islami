@@ -59,6 +59,8 @@ class _RadioViewState extends State<RadioView> {
 
             SizedBox(height: 30.h),
 
+            const ContinueListeningCard(),
+
             const LiveRadioCard(),
 
             SizedBox(height: 30.h),
@@ -380,4 +382,121 @@ class _LiveRadioCardState extends State<LiveRadioCard> {
       ),
     );
   }
+}
+
+// ==========================================
+// ContinueListeningCard
+// ==========================================
+/// آخر تلاوة اتسمعت ومكان الوقوف فيها، وزرار يكمّل منه على طول.
+/// بيختفي طول ما فيه تلاوة متحمّلة في المشغل (كارت الإذاعة بيعرضها ساعتها)
+class ContinueListeningCard extends StatelessWidget {
+  const ContinueListeningCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final audio = AudioService();
+    return ValueListenableBuilder<LastListening?>(
+      valueListenable: audio.lastListening,
+      builder: (context, last, _) => StreamBuilder<PlayerState>(
+        stream: audio.audioPlayer.playerStateStream,
+        builder: (context, _) {
+          final loaded =
+              audio.audioPlayer.processingState != ProcessingState.idle &&
+              (audio.currentPlayingId?.startsWith('recitation_') ?? false);
+          if (last == null || loaded) return const SizedBox.shrink();
+          return Padding(
+            padding: EdgeInsets.only(bottom: 16.h),
+            child: Material(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(20.r),
+              child: InkWell(
+                onTap: audio.resumeLastListening,
+                borderRadius: BorderRadius.circular(20.r),
+                child: Container(
+                  padding: EdgeInsets.all(16.w),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(
+                      color: AppColors.primaryColor.withValues(alpha: 0.5),
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 52.r,
+                        height: 52.r,
+                        decoration: BoxDecoration(
+                          gradient: AppColors.goldGradient,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.play_arrow_rounded,
+                          color: AppColors.onPrimary,
+                          size: 32.r,
+                        ),
+                      ),
+                      SizedBox(width: 14.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              S.of(context).continueListening,
+                              style: TextStyle(
+                                color: AppColors.primaryColor,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              last.current.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.amiri(
+                                color: AppColors.text,
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '${last.current.subtitle} · ${S.of(context).stoppedAt(formatPosition(last.position))}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppColors.textFaint,
+                                fontSize: 12.sp,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: S.of(context).dismiss,
+                        onPressed: audio.clearLastListening,
+                        icon: Icon(
+                          Icons.close_rounded,
+                          color: AppColors.textFaint,
+                          size: 20.r,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// 05:07 أو 1:02:09
+String formatPosition(Duration duration) {
+  final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
+  final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
+  return duration.inHours > 0
+      ? '${duration.inHours}:$minutes:$seconds'
+      : '$minutes:$seconds';
 }
