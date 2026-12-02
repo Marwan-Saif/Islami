@@ -1,12 +1,24 @@
 package com.example.islami
 
 import android.hardware.GeomagneticField
+import android.os.Build
+import android.os.Bundle
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 // AudioServiceActivity بدل FlutterActivity عشان تحكم الصوت من شريط الإشعارات
 class MainActivity : AudioServiceActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // أندرويد 12+ بيعمل fade لأيقونة الـ splash وهي بتختفي، فكان بيبان فراغ
+        // لحظة قبل splash التطبيق. أول frame في splash التطبيق نفس الأيقونة في
+        // نفس المكان، فبنشيلها على طول من غير أنيميشن والانتقال مش بيبان
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            splashScreen.setOnExitAnimationListener { view -> view.remove() }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // الانحراف المغناطيسي للمكان (موديل WMM اللي جوه أندرويد).
