@@ -1817,6 +1817,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Change`
+  String get changeTime {
+    return Intl.message('Change', name: 'changeTime', desc: '', args: []);
+  }
+
+  /// `Continue listening`
+  String get continueListening {
+    return Intl.message(
+      'Continue listening',
+      name: 'continueListening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stopped at {time}`
+  String stoppedAt(Object time) {
+    return Intl.message(
+      'Stopped at $time',
+      name: 'stoppedAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Dismiss`
+  String get dismiss {
+    return Intl.message('Dismiss', name: 'dismiss', desc: '', args: []);
+  }
+
+  /// `Next prayer countdown`
+  String get prayerCountdown {
+    return Intl.message(
+      'Next prayer countdown',
+      name: 'prayerCountdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shows a live countdown to the adhan in the notification bar`
+  String get prayerCountdownHint {
+    return Intl.message(
+      'Shows a live countdown to the adhan in the notification bar',
+      name: 'prayerCountdownHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

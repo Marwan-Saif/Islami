@@ -211,5 +211,11 @@
   "contactUs": "تواصل معنا",
   "recalculateTimesHint": "استخدمه إذا كانت المواقيت غير دقيقة",
   "recalculateTimes": "إعادة ضبط المواقيت حسب موقعي",
-  "locatingYou": "جارٍ تحديد موقعك…"
+  "locatingYou": "جارٍ تحديد موقعك…",
+  "changeTime": "تغيير",
+  "continueListening": "أكمل الاستماع",
+  "stoppedAt": "توقفت عند {time}",
+  "dismiss": "إخفاء",
+  "prayerCountdown": "عدّاد الصلاة القادمة",
+  "prayerCountdownHint": "يظهر في شريط الإشعارات بعدّ تنازلي حتى الأذان"
 }

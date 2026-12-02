@@ -72,25 +72,27 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m23(url) =>
       "Athar: the Holy Quran, prayer times, azkar and hadiths\n${url}";
 
-  static String m24(count) => "Day streak: ${count}";
+  static String m24(time) => "Stopped at ${time}";
 
-  static String m25(count) => " • ${count}-day streak";
+  static String m25(count) => "Day streak: ${count}";
 
-  static String m26(count) => "${count} surahs";
+  static String m26(count) => " • ${count}-day streak";
 
-  static String m27(name) => "Surahs recited by ${name}";
+  static String m27(count) => "${count} surahs";
 
-  static String m28(city) => "Times for ${city} - tap to use your location";
+  static String m28(name) => "Surahs recited by ${name}";
 
-  static String m29(today, goal) => "Today ${today} of ${goal} pages";
+  static String m29(city) => "Times for ${city} - tap to use your location";
 
-  static String m30(today, goal) => "Today’s wird ${today}/${goal} pages";
+  static String m30(today, goal) => "Today ${today} of ${goal} pages";
 
-  static String m31(count) => "Total: ${count}";
+  static String m31(today, goal) => "Today’s wird ${today}/${goal} pages";
 
-  static String m32(count) => "of ${count}";
+  static String m32(count) => "Total: ${count}";
 
-  static String m33(count) =>
+  static String m33(count) => "of ${count}";
+
+  static String m34(count) =>
       "${Intl.plural(count, one: 'Once', two: 'Twice', other: '${count} times')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -160,6 +162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "changeReciter": MessageLookupByLibrary.simpleMessage("Change reciter"),
+    "changeTime": MessageLookupByLibrary.simpleMessage("Change"),
     "chooseRecitation": MessageLookupByLibrary.simpleMessage(
       "Choose a recitation",
     ),
@@ -175,6 +178,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "close": MessageLookupByLibrary.simpleMessage("Close"),
     "completedKhatmas": m4,
     "contactUs": MessageLookupByLibrary.simpleMessage("Contact us"),
+    "continueListening": MessageLookupByLibrary.simpleMessage(
+      "Continue listening",
+    ),
     "continueReading": MessageLookupByLibrary.simpleMessage("Continue"),
     "copy": MessageLookupByLibrary.simpleMessage("Copy"),
     "copyAyah": MessageLookupByLibrary.simpleMessage("Copy ayah"),
@@ -190,6 +196,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "dhuhr": MessageLookupByLibrary.simpleMessage("Dhuhr"),
     "disableAdhan": MessageLookupByLibrary.simpleMessage("Turn off adhan"),
+    "dismiss": MessageLookupByLibrary.simpleMessage("Dismiss"),
     "editGoal": MessageLookupByLibrary.simpleMessage("Edit goal"),
     "emailCopied": MessageLookupByLibrary.simpleMessage("Email address copied"),
     "enableAdhan": MessageLookupByLibrary.simpleMessage("Turn on adhan"),
@@ -330,6 +337,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prayerCalculationMethod": MessageLookupByLibrary.simpleMessage(
       "Prayer times calculation method",
     ),
+    "prayerCountdown": MessageLookupByLibrary.simpleMessage(
+      "Next prayer countdown",
+    ),
+    "prayerCountdownHint": MessageLookupByLibrary.simpleMessage(
+      "Shows a live countdown to the adhan in the notification bar",
+    ),
     "prayerName": m17,
     "prayerTimes": MessageLookupByLibrary.simpleMessage("Prayer times"),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
@@ -410,15 +423,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start a new khatma",
     ),
     "startOver": MessageLookupByLibrary.simpleMessage("Start over"),
+    "stoppedAt": m24,
     "storeOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Couldn’t open the store",
     ),
-    "streakDays": m24,
-    "streakSuffix": m25,
+    "streakDays": m25,
+    "streakSuffix": m26,
     "sunrise": MessageLookupByLibrary.simpleMessage("Sunrise"),
-    "surahCount": m26,
+    "surahCount": m27,
     "surahPrefix": MessageLookupByLibrary.simpleMessage("Surah"),
-    "surahsByReciter": m27,
+    "surahsByReciter": m28,
     "tafsirMuyassar": MessageLookupByLibrary.simpleMessage(
       "Tafsir (Al-Muyassar, Arabic)",
     ),
@@ -429,17 +443,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "themeDark": MessageLookupByLibrary.simpleMessage("Dark"),
     "themeLight": MessageLookupByLibrary.simpleMessage("Light"),
     "themeSystem": MessageLookupByLibrary.simpleMessage("System"),
-    "timesForCity": m28,
+    "timesForCity": m29,
     "timesForMyLocation": MessageLookupByLibrary.simpleMessage(
       "Times for your location - tap to refresh",
     ),
     "timesUpdatedForLocation": MessageLookupByLibrary.simpleMessage(
       "Prayer times updated for your location",
     ),
-    "todayPagesOf": m29,
-    "todayWird": m30,
+    "todayPagesOf": m30,
+    "todayWird": m31,
     "tomorrow": MessageLookupByLibrary.simpleMessage("tomorrow"),
-    "total": m31,
+    "total": m32,
     "totalLabel": MessageLookupByLibrary.simpleMessage("Total:"),
     "turnOnGpsForQibla": MessageLookupByLibrary.simpleMessage(
       "Turn on location (GPS) to find the Qibla",
@@ -448,7 +462,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Use my current location (GPS)",
     ),
     "zekrDone": MessageLookupByLibrary.simpleMessage("Done, tap to restart"),
-    "zekrOutOf": m32,
-    "zekrRepeat": m33,
+    "zekrOutOf": m33,
+    "zekrRepeat": m34,
   };
 }
